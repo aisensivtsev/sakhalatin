@@ -61,7 +61,7 @@ function updateThemeUI() {
     const isDark = document.documentElement.dataset.theme === 'dark';
     document.getElementById('theme-icon').textContent = isDark ? '☀' : '◐';
     document.getElementById('theme-text').textContent = translations[currentLang][isDark ? 'light_theme' : 'dark_theme'];
-    document.querySelector('meta[name="theme-color"]').content = isDark ? '#101412' : '#f4f7f4';
+    document.querySelector('meta[name="theme-color"]').content = isDark ? '#101010' : '#ffffff';
 }
 
 function updateSystemDescription() {
