@@ -1,0 +1,15 @@
+.local-backup/
+.vscode/
+.github-source/
+.git/
+.vercel/
+.env*
+.github/
+CNAME
+README.md
+LICENCE
+node_modules/
+tests/
+package.json
+package-lock.json
+.gitattributes

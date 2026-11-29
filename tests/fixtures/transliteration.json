@@ -1,0 +1,50 @@
+[
+  {
+    "input": "Киэн тутун, эн саха буоларгынан!",
+    "expected": {
+      "novgorodov": "kıen tutun, en saqa buolargɯnan!",
+      "vengeritsa": "Kên tutun, en saqa bôlargynan!",
+      "yanalif": "Kien tutun, en saqa buolargьnan!"
+    }
+  },
+  {
+    "input": "Дьокуускайга үөрэхтээх саха уола күндү үтүө кыыһынан кэпсэтэн,",
+    "expected": {
+      "novgorodov": "зɔku:skajga wreqte:q saqa uola kyndy ytw kɯ:hɯnan kepseten,",
+      "vengeritsa": "Jokúskaÿga œreqtéq saqa ôla kündü ütœ kýhynan kepseten,",
+      "yanalif": "Çokuuskajga yɵreqteeq saqa uola kyndy ytyɵ kььhьnan kepseten,"
+    }
+  },
+  {
+    "input": "Аа аа Оо оо Ыы ыы Уу уу Ии ии Өө өө Үү үү Ээ ээ Ҥҥ ҥҥ Дь дь Нь нь",
+    "expected": {
+      "novgorodov": "a: a: ɔ: ɔ: ɯ: ɯ: u: u: i: i: ɔe: ɔe: y: y: e: e: ŋŋ ŋŋ з з ɲ ɲ",
+      "vengeritsa": "Á á Ó ó Ý ý Ú ú Í í Ő ő Ű ű É é Nng nng J j Nh nh",
+      "yanalif": "Aa aa Oo oo Ьь ьь Uu uu Ii ii Өɵ ɵɵ Yy yy Ee ee Ꞑꞑ ꞑꞑ Ç ç Nj nj"
+    }
+  },
+  {
+    "input": "Ҕҕ Һһ Ҥҥ Өө Үү!\n123 ABC 😀",
+    "expected": {
+      "novgorodov": "ʃʃ hh ŋŋ ɔe: y:!\n123 ABC 😀",
+      "vengeritsa": "Ghgh Hh Nng Ő Ű!\n123 ABC 😀",
+      "yanalif": "Ƣƣ Hh Ꞑꞑ Өɵ Yy!\n123 ABC 😀"
+    }
+  },
+  {
+    "input": "",
+    "expected": {
+      "novgorodov": "",
+      "vengeritsa": "",
+      "yanalif": ""
+    }
+  },
+  {
+    "input": "Ыа ыа Иэ иэ Уо уо Үө үө",
+    "expected": {
+      "novgorodov": "ıь ıь ıe ıe uo uo w w",
+      "vengeritsa": "Ë ë Ê ê Ô ô Œ œ",
+      "yanalif": "Ьa ьa Ie ie Uo uo Yɵ yɵ"
+    }
+  }
+]

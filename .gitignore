@@ -1,0 +1,8 @@
+.local-backup/
+.vscode/
+.github-source/
+.vercel/
+node_modules/
+
+.vercel
+.env*

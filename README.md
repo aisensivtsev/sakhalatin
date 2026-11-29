@@ -65,6 +65,21 @@ open index.html
 
 No build step required.
 
+### Development checks and Vercel
+
+The website has no runtime dependencies. Node.js is only needed for development checks:
+
+```bash
+npm ci
+npm test
+```
+
+Use Node.js 22.13+ or 24+. Tests cover transliteration regression fixtures, interface interactions, clipboard failures, shared links, translations, automated accessibility rules, and theme contrast. Visual browser checks remain a separate step.
+
+Vercel serves the root directory as a static site using `vercel.json`; no build or dependency installation is needed. `.vercelignore` excludes local backups, environment files, tests, and development dependencies. Once linked to your Vercel project, deploy with `npx vercel --prod`.
+
+Conversion stays in the browser. **Copy link** explicitly creates a share URL with the text in its fragment. Older query-based links are still accepted, and imported text is removed from the address bar before analytics initializes. Analytics page locations omit query strings and fragments.
+
 ### 📚 Sources
 
 - [Sakha writing system — Wikipedia (RU)](https://ru.wikipedia.org/wiki/Якутская_письменность)

@@ -2,183 +2,112 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#101412">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="description" content="SakhaLatin — инструмент для транслитерации саха (якутской) кириллицы в латиницу, основанный на историческом алфавите Новгородова." data-i18n="meta_description">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SakhaLatin">
+    <meta property="og:title" content="SakhaLatin — Кириллица → Латиница">
+    <meta property="og:description" content="Конвертер саха: Новгородов, Венгерица и Яналиф. Бесплатно, прямо в браузере.">
     <title>SakhaLatin — Кириллица → Латиница</title>
     <link rel="icon" type="image/png" href="attributes/haryskhal.png">
-    <link rel="shortcut icon" type="image/png" href="attributes/haryskhal.png">
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="style.css">
-
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-G4NEH7TP8F"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){ dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-G4NEH7TP8F');
-    </script>
+    <script src="script.js" defer></script>
+    <script src="app.js" defer></script>
 </head>
 <body>
-
-    <div class="lang-switcher">
-        <button class="lang-btn" data-lang="ru">Русский</button>
-        <button class="lang-btn" data-lang="en">English</button>
-        <button class="lang-btn" data-lang="sah">Саха</button>
-    </div>
-
-    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-        <span id="theme-icon">☀️</span>
-        <span id="theme-text">Light</span>
-    </button>
-
-    <div class="container">
-
-        <div class="logo-header">
-            <div class="logo-text">Sakha</div>
-            <div class="logo-container">
-                <img src="attributes/haryskhal.png" alt="SakhaLatin logo" class="logo-image" />
+    <a class="skip-link" href="#converter" data-i18n="skip_link">К конвертеру</a>
+    <header class="site-header">
+        <div class="brand" aria-label="SakhaLatin">
+            <img src="attributes/haryskhal.png" alt="" width="52" height="52" decoding="async">
+            <span>Sakha<span class="brand-accent">Latin</span></span>
+        </div>
+        <div class="header-controls">
+            <div class="lang-switcher" role="group" aria-label="Язык" data-i18n-aria="language_label">
+                <button type="button" class="lang-btn" data-lang="ru" lang="ru" aria-pressed="true">Русский</button>
+                <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">English</button>
+                <button type="button" class="lang-btn" data-lang="sah" lang="sah" aria-pressed="false">Саха</button>
             </div>
-            <div class="logo-text">Latin</div>
+            <button type="button" class="theme-toggle" id="theme-toggle"><span id="theme-icon" aria-hidden="true">◐</span><span id="theme-text">Светлая тема</span></button>
         </div>
-
-        <h1 class="main-subtitle" data-i18n="subtitle">Якутская Кириллица → Якутская Латиница</h1>
-
-        <div class="intro-block">
-            <h2 data-i18n="intro_title">Конвертер якутского языка с кириллицы на латиницу</h2>
-            <p data-i18n="intro_text">
-                Онлайн-конвертер позволяет выполнить автоматическую транслитерацию текстов на якутском языке
-                с кириллического алфавита на латинскую графику. Вы можете конвертировать как текст,
-                который вводите вручную или же вставить скопированный текст.
-            </p>
-            <p data-i18n="intro_p3">
-                Некоторые дифтонги — <b>ыа</b>, <b>иэ</b>, <b>уο</b>, а также буква <b>ө</b> —
-                не могут быть отображены в точном соответствии с нормами, поскольку эти символы
-                не поддерживаются на iOS и Android. Поэтому в конвертере используются адаптированные
-                формы, максимально близкие к оригинальным:
-            </p>
-            <ul>
-                <li>ыа → <b>ıь</b></li>
-                <li>иэ → <b>ıe</b></li>
-                <li>уо → <b>uo</b></li>
-                <li>ө → <b>ɔe</b></li>
-            </ul>
+    </header>
+    <main class="container">
+        <div class="hero">
+            <p class="eyebrow" data-i18n="subtitle">Якутская Кириллица → Якутская Латиница</p>
+            <h1 id="page-title" data-i18n="intro_title">Конвертер якутского языка с кириллицы на латиницу</h1>
+            <p class="hero-description" data-i18n="intro_text">Введите или вставьте текст на саха и выберите один из трёх алфавитов. Результат появится сразу.</p>
         </div>
-
-        <div class="input-section">
-            <label class="field-label" for="input-text" data-i18n="input_label">Введите текст на якутском (кириллица):</label>
-            <div class="textarea-wrapper">
-                <textarea
-                    id="input-text"
-                    placeholder="Например: Киэн тутун, эн саха буоларгынан!"
-                    data-i18n="input_placeholder"
-                    aria-label="Cyrillic input"
-                ></textarea>
-                <button class="clear-btn" id="clear-btn" aria-label="Clear input" title="Clear" data-i18n="clear_title">×</button>
-            </div>
-            <div class="char-count" id="char-count" aria-live="polite">0 симв.</div>
-        </div>
-
-        <div class="special-chars-section">
-            <div class="special-chars-grid" id="special-chars-grid-uppercase"></div>
-            <div class="special-chars-grid" id="special-chars-grid-lowercase"></div>
-        </div>
-
-        <div class="alphabet-select-section">
-            <label class="field-label" for="alphabet-select" data-i18n="select_label">Выберите стандарт транслитерации:</label>
-            <select id="alphabet-select" class="alphabet-select" aria-label="Transliteration system">
-                <option value="novgorodov" data-i18n="option_novgorodov">Латиница Семёна Новгородова</option>
-                <option value="vengeritsa" data-i18n="option_vengeritsa">Венгерица</option>
-                <option value="yanalif"    data-i18n="option_yanalif">Яналиф</option>
-            </select>
-        </div>
-
-        <div class="button-container">
-            <button class="translate-btn" id="translate-btn" data-i18n="translate_btn">Перевести</button>
-        </div>
-
-        <div class="output-section">
-            <label class="field-label" for="output-text" data-i18n="output_label">Результат (латиница):</label>
-            <div class="textarea-wrapper">
-                <textarea
-                    id="output-text"
-                    class="output-textarea"
-                    readonly
-                    placeholder="Результат появится здесь..."
-                    data-i18n="output_placeholder"
-                    aria-label="Latin output"
-                    aria-live="polite"
-                ></textarea>
-                <button class="copy-btn" id="copy-btn" aria-label="Copy output" title="Copy" data-i18n="copy_title">
-                    <img src="attributes/copy.png" alt="Copy" />
-                </button>
-            </div>
-        </div>
-
-        <div class="faq-section">
-            <h2 class="faq-title" data-i18n="faq_title">Часто задаваемые вопросы</h2>
-
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span data-i18n="faq_q1">О цели создания сайта</span>
-                    <span class="faq-question-icon" aria-hidden="true">▼</span>
+        <noscript><p class="noscript-message">Для работы конвертера включите JavaScript. / Enable JavaScript to use the converter.</p></noscript>
+        <section class="converter" id="converter" tabindex="-1" aria-labelledby="page-title">
+            <div class="converter-toolbar">
+                <div class="alphabet-select-section">
+                    <label class="field-label" for="alphabet-select" data-i18n="select_label">Выберите стандарт транслитерации:</label>
+                    <select id="alphabet-select" class="alphabet-select">
+                        <option value="novgorodov" data-i18n="option_novgorodov">Латиница Семёна Новгородова</option>
+                        <option value="vengeritsa" data-i18n="option_vengeritsa">Венгерица</option>
+                        <option value="yanalif" data-i18n="option_yanalif">Яналиф</option>
+                    </select>
                 </div>
-                <div class="faq-answer" data-i18n="faq_a1">Этот сайт создан не для коммерческого использования, а для всеобщего доступа.</div>
+                <button type="button" class="text-button" id="example-btn" data-i18n="example_btn">Попробовать пример</button>
             </div>
-
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span data-i18n="faq_q2">Откуда взят способ транслитерации?</span>
-                    <span class="faq-question-icon" aria-hidden="true">▼</span>
+            <div class="editor-grid">
+                <div class="editor-panel input-section">
+                    <div class="panel-heading">
+                        <label class="field-label" for="input-text" data-i18n="input_label">Текст на саха (кириллица)</label>
+                        <button type="button" class="text-button" id="clear-btn" data-i18n="clear_title" disabled>Очистить</button>
+                    </div>
+                    <textarea id="input-text" rows="9" lang="sah" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Например: Киэн тутун, эн саха буоларгынан!" data-i18n="input_placeholder" aria-describedby="live-hint char-count"></textarea>
+                    <div class="panel-meta"><span id="live-hint" data-i18n="live_hint">Обновляется при вводе</span><span id="char-count">0 симв.</span></div>
                 </div>
-                <div class="faq-answer" data-i18n="faq_a2">Транслитерация основана на исторических системах.</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span data-i18n="faq_q3">По каким правилам работает транслитерация?</span>
-                    <span class="faq-question-icon" aria-hidden="true">▼</span>
+                <div class="editor-panel output-section">
+                    <div class="panel-heading">
+                        <label class="field-label" for="output-text" data-i18n="output_label">Результат (латиница)</label>
+                        <button type="button" class="text-button" id="copy-btn" data-i18n="copy_title" disabled>Копировать</button>
+                    </div>
+                    <textarea id="output-text" class="output-textarea" rows="9" lang="sah-Latn" spellcheck="false" readonly placeholder="Результат появится здесь..." data-i18n="output_placeholder"></textarea>
+                    <div class="panel-meta"><span id="system-description"></span></div>
                 </div>
-                <div class="faq-answer" data-i18n="faq_a3">Система основана на соответствии один-к-одному.</div>
             </div>
-
-            <div class="faq-item">
-                <div class="faq-question">
-                    <span data-i18n="faq_q4">Как можно поддержать проект?</span>
-                    <span class="faq-question-icon" aria-hidden="true">▼</span>
+            <div class="special-chars-section" role="group" aria-labelledby="special-chars-label">
+                <span class="field-label" id="special-chars-label" data-i18n="special_chars_label">Символы саха</span>
+                <div class="special-chars-grid" id="special-chars-grid-uppercase"></div>
+                <div class="special-chars-grid" id="special-chars-grid-lowercase"></div>
+            </div>
+            <div class="converter-footer">
+                <div class="action-buttons">
+                    <button type="button" class="primary-button" id="translate-btn" data-i18n="translate_btn">Конвертировать</button>
+                    <button type="button" class="secondary-button" id="share-btn" data-i18n="share_btn" disabled>Копировать ссылку</button>
                 </div>
-                <div class="faq-answer" data-i18n="faq_a4">Поддержать проект можно через репосты.</div>
+                <p class="privacy-note" data-i18n="privacy_note">Текст обрабатывается в браузере. В ссылку он попадает только по вашей команде.</p>
             </div>
-
-            <div class="faq-sources">
-                <div class="faq-sources-title" data-i18n="faq_sources_title">Источники:</div>
-                <ul class="faq-sources-list">
-                    <li>
-                        <a href="https://ru.wikipedia.org/wiki/Якутская_письменность" target="_blank" rel="noopener noreferrer" data-i18n="faq_source1">Якутская письменность — Википедия</a>
-                    </li>
-                    <li>
-                        <a href="https://sah.wikipedia.org/wiki/Кыттааччы:Timiriliev/Якутская_венгерица" target="_blank" rel="noopener noreferrer" data-i18n="faq_source2">Якутская венгерица — Википедия (саха)</a>
-                    </li>
+            <span class="sr-only" id="conversion-status" role="status" aria-live="polite"></span>
+        </section>
+        <section class="about-section" aria-labelledby="about-title">
+            <h2 id="about-title" data-i18n="about_title">Об алфавитах и проекте</h2>
+            <details class="faq-item">
+                <summary data-i18n="adaptation_title">Как отображаются исторические символы?</summary>
+                <div class="faq-answer"><p data-i18n="intro_p3">В системе Новгородова используются адаптированные формы для некоторых символов. Отображение зависит от шрифта и устройства.</p><ul class="adaptations" lang="sah"><li>ыа → <b>ıь</b></li><li>иэ → <b>ıe</b></li><li>уо → <b>uo</b></li><li>ө → <b>ɔe</b></li></ul></div>
+            </details>
+            <details class="faq-item"><summary data-i18n="faq_q1">О цели создания сайта</summary><div class="faq-answer"><p data-i18n="faq_a1">Этот сайт создан не для коммерческого использования, а для всеобщего доступа.</p></div></details>
+            <details class="faq-item"><summary data-i18n="faq_q2">Откуда взят способ транслитерации?</summary><div class="faq-answer"><p data-i18n="faq_a2">Транслитерация основана на исторических системах.</p></div></details>
+            <details class="faq-item"><summary data-i18n="faq_q3">По каким правилам работает транслитерация?</summary><div class="faq-answer"><p data-i18n="faq_a3">Правила зависят от выбранного алфавита.</p></div></details>
+            <details class="faq-item"><summary data-i18n="faq_q4">Как можно поддержать проект?</summary><div class="faq-answer"><p data-i18n="faq_a4">Поддержать проект можно через репосты.</p></div></details>
+            <div class="sources">
+                <h3 data-i18n="faq_sources_title">Источники:</h3>
+                <ul>
+                    <li><a href="https://ru.wikipedia.org/wiki/Якутская_письменность" target="_blank" rel="noopener noreferrer" data-i18n="faq_source1">Якутская письменность — Википедия</a></li>
+                    <li><a href="https://sah.wikipedia.org/wiki/Кыттааччы:Timiriliev/Якутская_венгерица" target="_blank" rel="noopener noreferrer" data-i18n="faq_source2">Якутская венгерица — Википедия (саха)</a></li>
                 </ul>
             </div>
-        </div>
-
-        <div class="footer-links">
-            <a href="https://www.instagram.com/sakhalatin" target="_blank" rel="noopener noreferrer" title="Contact me on Instagram" data-i18n="contact_title">
-                <img src="attributes/instagram.png" alt="Instagram" />
-            </a>
-            <a href="https://github.com/aisensivtsev/sakhalatin" target="_blank" rel="noopener noreferrer" title="GitHub">
-                <img src="attributes/github.png" alt="GitHub" />
-            </a>
-        </div>
-
-    </div><!-- /.container -->
-
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-    <footer style="text-align:center; margin-top:40px; padding:20px; color:#777; font-size:14px;">
-        <p data-i18n="footer_copyright">© 2026 SakhaLatin. All rights reserved.</p>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <p data-i18n="footer_copyright">© 2026 SakhaLatin. Все права защищены.</p>
+        <nav class="footer-links" aria-label="Контакты" data-i18n-aria="contact_label"><a href="https://www.instagram.com/sakhalatin" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://github.com/aisensivtsev/sakhalatin" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
     </footer>
-
-    <script src="script.js"></script>
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
